@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dev Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+ 
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-content">
+      <div class="logo">Dev<span>Portfolio</span></div>
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+ 
+  <!-- Hero Section -->
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <h1>Hello, I'm Thamirys 👩‍💻</h1>
+          <p>
+            I'm a web developer passionate about building modern, fast, and responsive
+            experiences using HTML, CSS, and JavaScript.
+          </p>
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+          </div>
+        </div>
+ 
+        <div class="hero-card">
+          <h2>Main Tech Stack</h2>
+          <ul>
+            <li>Semantic HTML</li>
+            <li>Modern CSS (Flexbox & Grid)</li>
+            <li>JavaScript</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-text">
+          I enjoy building clean, accessible, and responsive interfaces. I focus on clean code,
+          usability, and great user experience.
+        </p>
+      </div>
+    </section>
+ 
+    <!-- Projects -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+          <article class="project-card">
+            <h3>Sales Dashboard</h3>
+            <p>Responsive dashboard using CSS Grid, charts, and tables.</p>
+            <span class="tag">CSS Grid</span>
+          </article>
+ 
+          <article class="project-card">
+            <h3>Course Landing Page</h3>
+            <p>Modern layout with Flexbox, animations, and forms.</p>
+            <span class="tag">Flexbox</span>
+          </article>
+ 
+          <article class="project-card">
+            <h3>Personal Portfolio</h3>
+            <p>Minimalistic one-page site with smooth navigation.</p>
+            <span class="tag">UI/UX</span>
+          </article>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-text">
+          Have a project, question, or idea? Send a message:
+        </p>
+ 
+        <form class="contact-form">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your name" required />
+          </div>
+ 
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="your@email.com" required />
+          </div>
+ 
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Write here..." required></textarea>
+          </div>
+ 
+          <button type="submit" class="btn btn-primary">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+ 
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2025 DevPortfolio. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">LinkedIn</a>
+        <a href="#">GitHub</a>
+      </div>
+    </div>
+  </footer>
+ 
+</body>
+</html>
