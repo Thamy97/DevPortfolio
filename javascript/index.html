@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Introdução ao JavaScript</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-text">
+        <h1 data-i18n="title-pt">Introdução ao JavaScript </h1>
+        <h1 data-i18n="title-en" class="hidden">
+          Introduction to JavaScript
+        </h1>
+        <p data-i18n="subtitle-pt">
+          Entenda o que é JavaScript e veja exemplos simples que rodam direto no navegador.
+        </p>
+        <p data-i18n="subtitle-en" class="hidden">
+          Understand what JavaScript is and see simple examples that run directly in the browser.
+        </p>
+      </div>
+      <div class="lang-toggle">
+        <button id="btn-lang-pt" class="lang-button active">PT</button>
+        <button id="btn-lang-en" class="lang-button">EN</button>
+      </div>
+    </header>
+ 
+    <main class="container">
+      <!-- BLOCO EM PORTUGUÊS -->
+      <section class="card lang lang-pt">
+        <h2>1. O que é JavaScript?</h2>
+        <p>
+          <strong>JavaScript</strong> é a linguagem de programação que dá
+          <strong>vida</strong> às páginas da web. Enquanto:
+        </p>
+        <ul>
+          <li><strong>HTML</strong> define o conteúdo (texto, imagens, botões);</li>
+          <li><strong>CSS</strong> define o visual (cores, tamanhos, layout);</li>
+          <li>
+            <strong>JavaScript</strong> controla o comportamento
+            (responder a cliques, mudar texto, fazer contas, buscar dados, etc.).
+          </li>
+        </ul>
+        <p>
+          O JavaScript roda diretamente no <strong>navegador</strong> (Chrome, Edge,
+          Firefox, etc.), então você não precisa instalar nada extra para começar:
+          basta criar um arquivo <code>.html</code> com um pouco de JavaScript dentro.
+        </p>
+      </section>
+ 
+      <section class="card lang lang-pt">
+        <h2>2. Como o JavaScript entra em uma página?</h2>
+ 
+        <p>Existem duas formas principais:</p>
+        <ol>
+          <li>
+            <strong>Código JavaScript direto no HTML</strong>, com a tag
+            <code>&lt;script&gt;</code>.
+          </li>
+          <li>
+            <strong>Arquivo JavaScript separado</strong> (por exemplo
+            <code>script.js</code>), que é ligado ao HTML também com
+            <code>&lt;script&gt;</code>.
+          </li>
+        </ol>
+ 
+        <p>Neste projeto nós usamos um arquivo separado, chamado <code>scripts.js</code>:</p>
+ 
+        <pre class="code-block">
+&lt;!-- dentro do &lt;body&gt; do HTML --&gt;
+&lt;script src="scripts.js"&gt;&lt;/script&gt;
+        </pre>
+ 
+        <p>
+          Assim, todo o código JavaScript fica organizado em um arquivo próprio e
+          fica mais fácil de manter.
+        </p>
+      </section>
+ 
+      <section class="card lang lang-pt">
+        <h2>3. Principais conceitos básicos do JavaScript</h2>
+ 
+        <h3>3.1. Variáveis (guardar valores)</h3>
+        <p>
+          Uma <strong>variável</strong> é um "espaço na memória" onde você guarda um
+          valor (um número, um texto, etc.) para usar depois.
+        </p>
+ 
+        <pre class="code-block">
+// exemplo de variáveis em JavaScript
+let nome = "Ana";
+let idade = 25;
+let mensagem = "Olá, " + nome + "! Você tem " + idade + " anos.";
+        </pre>
+ 
+        <p>
+          No navegador, o texto depois de <code>//</code> é apenas um
+          <strong>comentário</strong>, usado para explicar o código.
+        </p>
+ 
+        <h3>3.2. Funções (blocos reutilizáveis de código)</h3>
+        <p>
+          Uma <strong>função</strong> é um bloco de código que você pode
+          <strong>reutilizar</strong>. Você "define" a função uma vez e depois
+          "chama" (executa) essa função quando precisar.
+        </p>
+ 
+        <pre class="code-block">
+// define a função
+function dizerOla() {
+  console.log("Olá do JavaScript!");
+}
+ 
+// chama (executa) a função
+dizerOla();
+        </pre>
+ 
+        <p>
+          Aqui usamos <code>console.log()</code> para mandar mensagens para o
+          <strong>console do navegador</strong> (ferramentas de desenvolvedor).
+        </p>
+      </section>
+ 
+      <section class="card lang lang-pt">
+        <h2>4. Interagindo com a página (DOM)</h2>
+        <p>
+          A página HTML é representada em JavaScript por uma estrutura chamada
+          <strong>DOM</strong> (Document Object Model). Com ela, você consegue:
+        </p>
+        <ul>
+          <li>pegar elementos da página (botões, textos, caixas de entrada);</li>
+          <li>ler e mudar o conteúdo desses elementos;</li>
+          <li>reagir a eventos como cliques de mouse e teclas pressionadas.</li>
+        </ul>
+ 
+        <p>Abaixo temos alguns exemplos simples que você pode testar.</p>
+ 
+        <div class="example">
+          <h3>4.1. Exemplo: mostrar um alerta ao clicar no botão</h3>
+          <p>
+            Quando você clicar no botão abaixo, o JavaScript vai rodar uma função e
+            abrir uma janelinha de alerta.
+          </p>
+          <button id="btn-alerta">Clique para ver o alerta</button>
+        </div>
+ 
+        <div class="example">
+          <h3>4.2. Exemplo: mudar o texto da página</h3>
+          <p id="texto-exemplo">
+            Este texto será alterado pelo JavaScript quando você clicar no botão.
+          </p>
+          <button id="btn-mudar-texto">Mudar texto</button>
+        </div>
+ 
+        <div class="example">
+          <h3>4.3. Exemplo: somar dois números digitados</h3>
+          <p>Preencha os campos e clique em "Somar":</p>
+          <div class="row">
+            <input id="numero1" type="number" placeholder="Primeiro número" />
+            <span>+</span>
+            <input id="numero2" type="number" placeholder="Segundo número" />
+            <button id="btn-somar">Somar</button>
+          </div>
+          <p class="resultado">
+            Resultado: <span id="resultado-soma">-</span>
+          </p>
+        </div>
+      </section>
+ 
+      <section class="card lang lang-pt">
+        <h2>5. Como testar no seu navegador</h2>
+        <ol>
+          <li>Salve este arquivo como <code>index.html</code> na mesma pasta do projeto.</li>
+          <li>Salve também os arquivos <code>styles.css</code> e <code>scripts.js</code>.</li>
+          <li>Abra o explorador de arquivos do Windows.</li>
+          <li>
+            Vá até a pasta do projeto (por exemplo:
+            <code>C:\Users\seu-usuario\projects\thamys</code>).
+          </li>
+          <li>
+            Dê <strong>dois cliques</strong> em <code>index.html</code> para abrir
+            no navegador.
+          </li>
+        </ol>
+        <p>
+          Sempre que você alterar o código, salve o arquivo e aperte
+          <strong>F5</strong> no navegador para recarregar a página.
+        </p>
+      </section>
+ 
+      <!-- BLOCO EM INGLÊS -->
+      <section class="card lang lang-en hidden">
+        <h2>1. What is JavaScript?</h2>
+        <p>
+          <strong>JavaScript</strong> is the programming language that brings
+          <strong>life</strong> to web pages. While:
+        </p>
+        <ul>
+          <li><strong>HTML</strong> defines the content (text, images, buttons);</li>
+          <li><strong>CSS</strong> defines the look (colors, sizes, layout);</li>
+          <li>
+            <strong>JavaScript</strong> controls the behavior
+            (reacting to clicks, changing text, doing calculations, fetching data, etc.).
+          </li>
+        </ul>
+        <p>
+          JavaScript runs directly in the <strong>browser</strong> (Chrome, Edge,
+          Firefox, etc.), so you do not need to install anything extra to start:
+          you just create an <code>.html</code> file with a bit of JavaScript inside.
+        </p>
+      </section>
+ 
+      <section class="card lang lang-en hidden">
+        <h2>2. How does JavaScript go into a page?</h2>
+ 
+        <p>There are two main ways:</p>
+        <ol>
+          <li>
+            <strong>JavaScript code directly inside the HTML</strong>, using the
+            <code>&lt;script&gt;</code> tag.
+          </li>
+          <li>
+            <strong>Separate JavaScript file</strong> (for example
+            <code>script.js</code>) linked to the HTML also with
+            <code>&lt;script&gt;</code>.
+          </li>
+        </ol>
+ 
+        <p>In this project we use a separate file called <code>scripts.js</code>:</p>
+ 
+        <pre class="code-block">
+&lt;!-- inside the &lt;body&gt; of the HTML --&gt;
+&lt;script src="scripts.js"&gt;&lt;/script&gt;
+        </pre>
+ 
+        <p>
+          This way, all JavaScript code stays in its own file and
+          becomes easier to maintain.
+        </p>
+      </section>
+ 
+      <section class="card lang lang-en hidden">
+        <h2>3. Main basic JavaScript concepts</h2>
+ 
+        <h3>3.1. Variables (storing values)</h3>
+        <p>
+          A <strong>variable</strong> is a "space in memory" where you store a value
+          (a number, a text, etc.) to use later.
+        </p>
+ 
+        <pre class="code-block">
+// example of variables in JavaScript
+let name = "Ana";
+let age = 25;
+let message = "Hello, " + name + "! You are " + age + " years old.";
+        </pre>
+ 
+        <p>
+          In the browser, the text after <code>//</code> is just a
+          <strong>comment</strong>, used to explain the code.
+        </p>
+ 
+        <h3>3.2. Functions (reusable blocks of code)</h3>
+        <p>
+          A <strong>function</strong> is a block of code that you can
+          <strong>reuse</strong>. You "define" the function once and then
+          "call" (execute) that function whenever you need.
+        </p>
+ 
+        <pre class="code-block">
+// define the function
+function sayHello() {
+  console.log("Hello from JavaScript!");
+}
+ 
+// call (execute) the function
+sayHello();
+        </pre>
+ 
+        <p>
+          Here we use <code>console.log()</code> to send messages to the
+          <strong>browser console</strong> (developer tools).
+        </p>
+      </section>
+ 
+      <section class="card lang lang-en hidden">
+        <h2>4. Interacting with the page (DOM)</h2>
+        <p>
+          The HTML page is represented in JavaScript by a structure called
+          <strong>DOM</strong> (Document Object Model). With it, you can:
+        </p>
+        <ul>
+          <li>get page elements (buttons, texts, input fields);</li>
+          <li>read and change the content of these elements;</li>
+          <li>react to events like mouse clicks and key presses.</li>
+        </ul>
+ 
+        <p>Below we have some simple examples that you can test.</p>
+ 
+        <div class="example">
+          <h3>4.1. Example: show an alert when clicking the button</h3>
+          <p>
+            When you click the button below, JavaScript will run a function and
+            open a small alert window.
+          </p>
+          <button id="btn-alerta">Click to see the alert</button>
+        </div>
+ 
+        <div class="example">
+          <h3>4.2. Example: change the page text</h3>
+          <p id="texto-exemplo">
+            This text will be changed by JavaScript when you click the button.
+          </p>
+          <button id="btn-mudar-texto">Change text</button>
+        </div>
+ 
+        <div class="example">
+          <h3>4.3. Example: add two numbers typed by the user</h3>
+          <p>Fill in the fields and click "Add":</p>
+          <div class="row">
+            <input id="numero1" type="number" placeholder="First number" />
+            <span>+</span>
+            <input id="numero2" type="number" placeholder="Second number" />
+            <button id="btn-somar">Add</button>
+          </div>
+          <p class="resultado">
+            Result: <span id="resultado-soma">-</span>
+          </p>
+        </div>
+      </section>
+ 
+      <section class="card lang lang-en hidden">
+        <h2>5. How to test in your browser</h2>
+        <ol>
+          <li>Save this file as <code>index.html</code> in the project folder.</li>
+          <li>Also save the files <code>styles.css</code> and <code>scripts.js</code>.</li>
+          <li>Open the Windows File Explorer.</li>
+          <li>
+            Go to the project folder (for example:
+            <code>C:\Users\your-user\projects\thamys</code>).
+          </li>
+          <li>
+            Double-click <strong>index.html</strong> to open it
+            in the browser.
+          </li>
+        </ol>
+        <p>
+          Whenever you change the code, save the file and press
+          <strong>F5</strong> in the browser to reload the page.
+        </p>
+      </section>
+    </main>
+ 
+    <footer class="footer">
+      <p data-i18n="footer-pt">
+        Projeto simples de introdução ao JavaScript. Edite, teste e brinque com o código!
+      </p>
+      <p data-i18n="footer-en" class="hidden">
+        Simple JavaScript introduction project. Edit, test and play with the code!
+      </p>
+    </footer>
+ 
+    <script src="scripts.js"></script>
+  </body>
+</html>
